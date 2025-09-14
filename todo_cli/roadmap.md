@@ -14,12 +14,12 @@ Use this checklist to track progress ✅
 ## ✅ Tier 1: Beginner (Go Foundations)
 Focus: Learn Go syntax, structs, slices, maps, CLI basics
 
-- [ ] Initialize project (`go mod init cli-todo`)
+- [x] Initialize project (`go mod init cli-todo`)
 - [ ] Decide folder structure (`cmd/`, `internal/`, `pkg/`)
 - [ ] Define `Task` struct (id, title, status, created_at)
 - [ ] Add basic commands:
-    - [ ] `add` (add task)
-    - [ ] `list` (list tasks)
+    - [x] `add` (add task)
+    - [x] `list` (list tasks)
     - [ ] `done` (mark task as done)
     - [ ] `delete` (remove task)
 - [ ] Store tasks in a **JSON file** (learn file I/O)

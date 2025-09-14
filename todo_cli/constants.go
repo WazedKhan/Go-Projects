@@ -6,4 +6,5 @@ const (
 	ADD    = "add"
 	DATA   = "data.json"
 	LIST   = "list"
+	OPEN   = "OPEN"
 )

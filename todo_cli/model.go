@@ -4,13 +4,15 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"time"
 )
 
 type Task struct {
-	ID      int64   `json:"id"`
-	Content string  `json:"content"`
-	Status  string  `json:"status"`
-	DueDate *string `json:"dueDate"`
+	ID        int        `json:"id"`
+	Content   string     `json:"content"`
+	Status    string     `json:"status"`
+	DueDate   *string    `json:"dueDate"`
+	CreatedAt *time.Time `json:"createdAt"`
 }
 
 func LoadTasks() ([]Task, error) {
@@ -38,4 +40,26 @@ func ListTasks(tasks []Task) {
 	for _, task := range tasks {
 		fmt.Printf("%d. %s | Status: %s \n", task.ID, task.Content, task.Status)
 	}
+}
+
+func storeTasks(tasks []Task) error {
+	content, err := json.MarshalIndent(tasks, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(DATA, content, 0644)
+}
+
+func AddTask(tasks []Task, task Task) error {
+	task.ID = len(tasks)
+	task.Status = OPEN
+	now := time.Now()
+	task.CreatedAt = &now
+	tasks = append(tasks, task)
+	err := storeTasks(tasks)
+	if err != nil {
+		return err
+	}
+	fmt.Println("✅ Added task:", task.Content, "| Status:", OPEN)
+	return nil
 }

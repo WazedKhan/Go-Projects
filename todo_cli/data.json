@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "content": "Buy Milk",
+    "status": "open",
+    "dueDate": null
+  },
+  {
+    "id": 1,
+    "content": "Read Book",
+    "status": "open",
+    "dueDate": null
+  },
+  {
+    "id": 2,
+    "content": "Write Code",
+    "status": "open",
+    "dueDate": null
+  }
+]
